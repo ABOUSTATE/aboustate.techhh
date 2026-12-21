@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Served on on.aboustate.tech by middleware.js at every page path, so relative files resolve from here. -->
+<base href="/on-soon/">
+<title>ON — دورك جاي</title>
+<meta name="description" content="ON is where Egyptian actors, models and voices keep their profile, and where casting directors come looking. No waiting rooms, no lost headshots.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ON">
+<meta property="og:title" content="ON — دورك جاي. you’re on next.">
+<meta property="og:description" content="ON is where Egyptian actors, models and voices keep their profile, and where casting directors come looking.">
+<meta property="og:url" content="https://on.aboustate.tech/">
+<meta property="og:image" content="https://on.aboustate.tech/on-soon/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Aboustate Design System tokens (copied from D:\Aboustate Design System\tokens) -->
+<link rel="stylesheet" href="tokens/colors.css">
+<link rel="stylesheet" href="tokens/spacing.css">
+<link rel="stylesheet" href="tokens/typography.css">
+<link rel="stylesheet" href="tokens/effects.css">
+<!-- The design system has no Arabic face yet; ON pairs it with IBM Plex Sans Arabic, as the app does. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
+<style>
+  :root {
+    --font-arabic: "IBM Plex Sans Arabic", var(--font-body);
+    /* Poster headline: the scale tops out at display-xl, so this is derived from it. */
+    --size-poster: min(calc(var(--size-display-xl) * 2.2), 22svh);
+    --size-say-en: var(--size-display-xl);
+    --lh-poster: 1.05;
+  }
+  /* The light slides in once and stops; only this offset moves. */
+  @property --dx { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--surface-inverse); color: var(--text-on-inverse);
+    font: var(--weight-regular) var(--size-body)/var(--lh-body) var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage {
+    position: relative; overflow: hidden;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; grid-template-rows: auto 1fr auto;
+    row-gap: var(--space-6);
+    padding: var(--space-7) var(--space-8);
+  }
+
+  /* Top: the mark at the start, one plain line at the end */
+  .top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
+  .top img { display: block; width: var(--space-10); height: auto; }
+  .note { font-size: var(--size-small); color: var(--text-on-inverse-muted); }
+
+  /* The stage light: the O of the logo, big, with the line walking into it */
+  .hero {
+    position: relative; min-height: 24rem;
+    --r: min(36vh, 26vw);
+    /* The light's edge stops in the gap between the two words: 2.2× the headline size from the right, measured. */
+    --x: calc(100% - var(--size-poster) * 2.2 - var(--r));
+    /* Its centre sits on the Arabic line. On wide screens the two lines sit low in the hero, so the light
+       has room above and fills the empty corner below. */
+    --y: calc(100% - var(--size-say-en) * var(--lh-tight) - var(--space-3) - var(--size-poster) * var(--lh-poster) / 2);
+    --cx: calc(var(--x) + var(--dx));
+    animation: find 1800ms var(--ease-out) both;
+  }
+  .spot {
+    position: absolute; border-radius: 50%; background: var(--accent);
+    width: calc(var(--r) * 2); height: calc(var(--r) * 2);
+    left: calc(var(--cx) - var(--r)); top: calc(var(--y) - var(--r));
+  }
+  .type { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); }
+  .type.base {
+    -webkit-mask: radial-gradient(circle var(--r) at var(--cx) var(--y), transparent 100%, var(--black) 100%);
+            mask: radial-gradient(circle var(--r) at var(--cx) var(--y), transparent 100%, var(--black) 100%);
+  }
+  .type.lit { clip-path: circle(var(--r) at var(--cx) var(--y)); color: var(--text-primary); pointer-events: none; user-select: none; }
+  .say-ar { margin: 0; white-space: nowrap; font: var(--weight-bold) var(--size-poster)/var(--lh-poster) var(--font-arabic); }
+  .say-en {
+    margin: 0; direction: ltr; text-align: right; white-space: nowrap;
+    font: var(--weight-extrabold) var(--size-say-en)/var(--lh-tight) var(--font-display); letter-spacing: var(--ls-tight);
+  }
+  @keyframes find { from { --dx: -24vw; } }
+
+  /* Bottom: what ON is, in both languages, then where to find us */
+  .about { position: relative; z-index: 2; justify-self: start; width: min(26rem, 40%); display: grid; gap: var(--space-4); }
+  .about p { margin: 0; color: var(--text-on-inverse-muted); }
+  .about p[lang="ar"] { font-family: var(--font-arabic); font-size: var(--size-body-l); line-height: 1.8; color: var(--text-on-inverse); }
+  .about p[lang="en"], .links { direction: ltr; text-align: left; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-2); font-size: var(--size-small); }
+
+  a { color: var(--text-on-inverse); text-decoration: underline; text-decoration-color: var(--green-500);
+      text-underline-offset: 0.3em; transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out); }
+  a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  a:focus-visible { outline: var(--border-width-thick) solid var(--focus-ring); outline-offset: var(--space-1); }
+
+  @media (prefers-reduced-motion: reduce) { .hero { animation: none; } }
+
+  /* Narrow screens: the poster takes the first screen, the words follow below. */
+  @media (max-width: 900px) {
+    :root { --size-poster: calc(var(--size-display-xl) * 2); }
+    .stage { grid-template-rows: auto auto auto; }
+    .hero { height: 60svh; --r: min(26svh, 40vw); --y: calc(50% - (var(--size-say-en) * var(--lh-tight) + var(--space-3)) / 2); }
+    .type { justify-content: center; }
+    .about { width: min(36rem, 100%); margin-top: var(--space-7); }
+  }
+  @media (max-width: 560px) {
+    :root { --size-poster: calc(var(--size-display-xl) * 1.3); --size-say-en: var(--size-h1); }
+    .stage { padding: var(--space-5) var(--space-5) var(--space-7); }
+    .top img { width: var(--space-9); }
+    .hero { --r: 46vw; }
+    .about { width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <header class="top">
+      <img src="assets/on-logo.svg" alt="ON">
+      <span class="note" lang="en" dir="ltr">opening soon · by <a href="https://www.aboustate.tech" rel="noopener">aboustate.tech</a></span>
+    </header>
+
+    <section class="hero">
+      <div class="spot" aria-hidden="true"></div>
+      <div class="type base">
+        <h1 class="say-ar">دورك جاي.</h1>
+        <p class="say-en" lang="en">you’re on next.</p>
+      </div>
+      <div class="type lit" aria-hidden="true">
+        <div class="say-ar">دورك جاي.</div>
+        <div class="say-en" lang="en">you’re on next.</div>
+      </div>
+    </section>
+
+    <section class="about">
+      <p lang="ar">ON هو المكان اللي الممثلين والموديلز وأصحاب الأصوات في مصر بيحطوا فيه البروفايل بتاعهم، والمكان اللي الكاستينج دايركتورز بييجوا يدوّروا فيه. من غير طوابير، ومن غير صور بتضيع.</p>
+      <p lang="en">ON is where Egyptian actors, models and voices keep their profile, and where casting directors come looking. No waiting rooms, no lost headshots.</p>
+      <div class="links" lang="en">
+        <a href="https://www.instagram.com/on.talents/" rel="noopener">instagram @on.talents</a>
+        <a href="mailto:studio@aboustate.tech">studio@aboustate.tech</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
